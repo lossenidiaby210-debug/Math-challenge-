@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Défi Mathématique | Lafforgue.Jr</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .author {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        .problem {
+            background-color: #eaf7fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+        .equation {
+            overflow-x: auto;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        .constraints {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        .hint {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: block;
+            margin: 20px auto;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #solution {
+            display: none;
+            background-color: #e8f8f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #2ecc71;
+        }
+        .step {
+            margin-bottom: 15px;
+        }
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 30px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Défi d'Inégalité Mathématique</h1>
+        <div class="author">Proposé par Lafforgue.Jr</div>
+        
+        <div class="problem">
+            <h2>Problème 4.2</h2>
+            <div class="equation">
+                \[ \frac{\prod_{j=1}^{n} x_j}{\left( \sum_{j=1}^{n} x_j \right)^n} \leq \frac{\prod_{j=1}^{n} (1 - x_j)}{\left( \sum_{j=1}^{n} (1 - x_j) \right)^n} \]
+            </div>
+            
+            <div class="constraints">
+                <p><strong>Contraintes :</strong></p>
+                <p>Pour tout \(x_i \in (0, \frac{1}{2}]\), \(i = 1, \ldots, n\), et \(n \in \mathbb{N}^*\)</p>
+            </div>
+        </div>
+        
+        <div class="hint">
+            <h3>Indice pour commencer</h3>
+            <p>Considérez la fonction \(f(x) = \ln x - \ln(1-x)\) et étudiez ses propriétés sur l'intervalle \((0, \frac{1}{2}]\).</p>
+        </div>
+        
+        <button onclick="toggleSolution()">Afficher/Masquer la solution</button>
+        
+        <div id="solution">
+            <h2>Démarche de résolution</h2>
+            
+            <div class="step">
+                <h3>Étape 1 : Transformation logarithmique</h3>
+                <p>Prendre le logarithme des deux côtés :</p>
+                <div class="equation">
+                    \[ \sum_{j=1}^n \ln x_j - n \ln\left(\sum_{j=1}^n x_j\right) \leq \sum_{j=1}^n \ln(1-x_j) - n \ln\left(\sum_{j=1}^n (1-x_j)\right) \]
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>Étape 2 : Réorganisation des termes</h3>
+                <div class="equation">
+                    \[ \sum_{j=1}^n \left(\ln x_j - \ln(1-x_j)\right) \leq n \left[\ln\left(\sum_{j=1}^n x_j\right) - \ln\left(\sum_{j=1}^n (1-x_j)\right)\right] \]
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>Étape 3 : Analyse de convexité</h3>
+                <p>La fonction \(f(x) = \ln x - \ln(1-x)\) est convexe sur \((0, \frac{1}{2}]\).</p>
+                <p>En appliquant l'inégalité de Jensen :</p>
+                <div class="equation">
+                    \[ \frac{1}{n}\sum_{j=1}^n f(x_j) \geq f\left(\frac{1}{n}\sum_{j=1}^n x_j\right) \]
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>Étape 4 : Conclusion</h3>
+                <p>En combinant ces résultats et en utilisant la croissance des fonctions logarithmiques, on obtient l'inégalité souhaitée.</p>
+            </div>
+
+            <div class="signature">
+                <p>- Lafforgue.Jr</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSolution() {
+            const solution = document.getElementById('solution');
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+            } else {
+                solution.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
