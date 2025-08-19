@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Défi mathématique proposé par Lafforgue.Jr - Inégalité algébrique avancée">
+    <title>Défi Mathématique | Lafforgue.Jr</title>
+    
+    <!-- Configuration MathJax optimisée -->
+    <script>
+      window.MathJax = {
+        loader: {load: ['[tex]/ams']},
+        tex: {
+          packages: {'[+]': ['ams']},
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        options: {
+          ignoreHtmlClass: 'tex-ignore',
+          processHtmlClass: 'tex-process'
+        },
+        chtml: {
+          scale: 0.9,
+          mtextInheritFont: true
+        }
+      };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light-bg: #f5f7fa;
+            --dark-text: #2c3e50;
+            --light-text: #7f8c8d;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            line-height: 1.7;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            padding: 20px;
+            max-width: 850px;
+            margin: 0 auto;
+            hyphens: auto;
+        }
+        
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 0.8rem;
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+        
+        .author {
+            text-align: center;
+            font-style: italic;
+            color: var(--light-text);
+            margin-bottom: 2.5rem;
+            font-size: 1.15rem;
+        }
+        
+        .problem {
+            background-color: #f0f8ff;
+            padding: 1.8rem;
+            border-radius: 10px;
+            margin-bottom: 2.5rem;
+            border-left: 6px solid var(--secondary);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .equation {
+            overflow-x: auto;
+            padding: 1.2rem 0;
+            margin: 1.8rem 0;
+            text-align: center;
+            font-size: 1.15rem;
+            background-color: rgba(255,255,255,0.7);
+            border-radius: 6px;
+        }
+        
+        .constraints {
+            background-color: #f8fafc;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            border: 1px dashed #bdc3c7;
+        }
+        
+        .hint {
+            background-color: #fffaf0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 6px solid #ffa500;
+            position: relative;
+        }
+        
+        .hint:before {
+            content: "💡";
+            position: absolute;
+            left: -15px;
+            top: -15px;
+            font-size: 1.8rem;
+        }
+        
+        button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: fit-content;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.15);
+        }
+        
+        #solution {
+            display: none;
+            background-color: #f0fff4;
+            padding: 2.2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border-left: 6px solid #2ecc71;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .step {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eaecef;
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+        }
+        
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 3rem;
+            color: var(--light-text);
+            font-size: 1.1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .equation {
+                font-size: 1rem;
+                padding: 1rem 0;
+            }
+        }
+        
+        /* Accessibilité */
+        a:focus, button:focus {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" role="main">
+        <h1>Défi d'Inégalité Mathématique</h1>
+        <div class="author">Proposé par Lafforgue.Jr</div>
+        
+        <div class="problem">
+            <h2>Problème 4.2</h2>
+            <div class="equation" aria-label="Formulation du problème">
+                \[ \frac{\prod_{j=1}^{n} x_j}{\left( \sum_{j=1}^{n} x_j \right)^n} \leq \frac{\prod_{j=1}^{n} (1 - x_j)}{\left( \sum_{j=1}^{n} (1 - x_j) \right)^n} \]
+            </div>
+            
+            <div class="constraints">
+                <p><strong>Conditions :</strong></p>
+                <p>Pour tout \(x_i \in (0, \frac{1}{2}]\), \(i = 1, \ldots, n\), avec \(n \in \mathbb{N}^*\)</p>
+            </div>
+        </div>
+        
+        <div class="hint">
+            <h3>Indice pour démarrer</h3>
+            <p>Considérez la fonction \(f(x) = \ln x - \ln(1-x)\) et étudiez ses propriétés sur l'intervalle \((0, \frac{1}{2}]\). Une analyse de convexité pourrait s'avérer utile.</p>
+        </div>
+        
+        <button onclick="toggleSolution()" aria-expanded="false" aria-controls="solution">
+            Afficher la solution complète
+        </button>
+        
+        <div id="solution" aria-hidden="true">
+            <h2>Démonstration complète</h2>
+            
+            <div class="step">
+                <h3>Étape 1 : Transformation logarithmique</h3>
+                <p>En prenant le logarithme népérien des deux membres :</p>
+                <div class="equation">
+                    \[ \sum_{j=1}^n \ln x_j - n \ln\left(\sum_{j=1}^n x_j\right) \leq \sum_{j=1}^n \ln(1-x_j) - n \ln\left(\sum_{j=1}^n (1-x_j)\right) \]
+                </div>
+                <p>Cette transformation est valide car le logarithme est une fonction strictement croissante.</p>
+            </div>
+            
+            <div class="step">
+                <h3>Étape 2 : Réorganisation des termes</h3>
+                <p>Regroupons les termes similaires :</p>
+                <div class="equation">
+                    \[ \sum_{j=1}^n \left(\ln x_j - \ln(1-x_j)\right) \leq n \left[\ln\left(\sum_{j=1}^n x_j\right) - \ln\left(\sum_{j=1}^n (1-x_j)\right)\right] \]
+                </div>
+                <p>On reconnaît ici une structure propice à l'application d'un théorème classique.</p>
+            </div>
+            
+            <div class="step">
+                <h3>Étape 3 : Analyse de convexité</h3>
+                <p>Définissons \(f(x) = \ln x - \ln(1-x)\). Sa dérivée seconde est :</p>
+                <div class="equation">
+                    \[ f''(x) = -\frac{1}{x^2} - \frac{1}{(1-x)^2} < 0 \quad \forall x \in (0, \tfrac{1}{2}] \]
+                </div>
+                <p>Ainsi, \(f\) est concave sur cet intervalle. L'inégalité de Jensen donne :</p>
+                <div class="equation">
+                    \[ \frac{1}{n}\sum_{j=1}^n f(x_j) \leq f\left(\frac{1}{n}\sum_{j=1}^n x_j\right) \]
+                </div>
+            </div>
+            
+            <div class="step">
+                <h3>Étape 4 : Conclusion</h3>
+                <p>En combinant ces résultats et en exploitant la croissance du logarithme, on obtient l'inégalité souhaitée après réarrangement des termes.</p>
+                <div class="equation">
+                    \[ \boxed{\frac{\prod_{j=1}^{n} x_j}{\left( \sum_{j=1}^{n} x_j \right)^n} \leq \frac{\prod_{j=1}^{n} (1 - x_j)}{\left( \sum_{j=1}^{n} (1 - x_j) \right)^n}} \]
+                </div>
+            </div>
+
+            <div class="signature">
+                <p>- Lafforgue.Jr, <span id="current-date"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour basculer l'affichage de la solution
+        function toggleSolution() {
+            const solution = document.getElementById('solution');
+            const button = document.querySelector('[aria-controls="solution"]');
+            
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+                solution.setAttribute('aria-hidden', 'true');
+                button.setAttribute('aria-expanded', 'false');
+                button.textContent = 'Afficher la solution complète';
+            } else {
+                solution.style.display = 'block';
+                solution.setAttribute('aria-hidden', 'false');
+                button.setAttribute('aria-expanded', 'true');
+                button.textContent = 'Masquer la solution';
+                
+                // Force MathJax à re-rendre après l'affichage
+                if (window.MathJax) {
+                    MathJax.typesetPromise();
+                }
+            }
+        }
+        
+        // Ajoute la date actuelle
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').textContent = new Date().toLocaleDateString('fr-FR', options);
+            
+            // Re-rendre toutes les formules au chargement
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        });
+    </script>
+</body>
+</html>
